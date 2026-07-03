@@ -14,7 +14,6 @@ buildNumber.properties
 
 
 .project
-# JDT-specific (Eclipse Java Development Tools)
 .classpath
 .settings/
 bin/
@@ -50,5 +49,3 @@ nb-configuration.xml
 /.quarkus/cli/plugins/
 # TLS Certificates
 .certs/
-
-README.md

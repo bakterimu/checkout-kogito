@@ -41,34 +41,6 @@ Variabel hasil tiap service dipakai sebagai kondisi di gateway berikutnya
 | `paymentApproved` | `Boolean`       | hasil pembayaran                         |
 | `trackingCode`    | `String`        | nomor resi (hanya di jalur sukses)       |
 | `status`          | `String`        | hasil akhir: CONFIRMED / OUT_OF_STOCK / PAYMENT_FAILED |
-
-## Menjalankan
-
-Kogito butuh versi platform yang selaras (Quarkus BOM + Kogito BOM). Cara paling aman: generate
-skeleton via archetype, lalu salin file `src/` dari project ini ke dalamnya (skeleton menjamin
-pom & versi yang cocok). Contoh archetype:
-
-```bash
-mvn archetype:generate \
-  -DarchetypeGroupId=org.kie.kogito \
-  -DarchetypeArtifactId=kogito-quarkus-archetype \
-  -DarchetypeVersion=<versi-stabil-terbaru> \
-  -DgroupId=com.example -DartifactId=checkout-kogito
-```
-
-> Cek versi archetype/BOM terbaru di https://kie.apache.org dan Maven Central, lalu samakan
-> `quarkus.platform.version` + `kogito.bom.version` di `pom.xml`.
-
-Setelah versi selaras:
-
-```bash
-# mode dev (live reload file .bpmn2)
-./mvnw quarkus:dev
-
-# jalankan test (3 skenario alur)
-./mvnw test
-```
-
 ## REST API yang otomatis di-generate
 
 `processId` = `checkout`, jadi Kogito membuat:
@@ -96,14 +68,3 @@ curl -X POST http://localhost:8080/checkout \
 
 Respons akan berisi variabel akhir, termasuk `status: "CONFIRMED"` dan `trackingCode`.
 Swagger UI tersedia di `http://localhost:8080/q/swagger-ui`.
-
-## Struktur file
-
-```
-src/main/resources/com/example/checkout/checkout.bpmn2   <- definisi proses
-src/main/java/com/example/checkout/model/CheckoutOrder.java
-src/main/java/com/example/checkout/service/InventoryService.java
-src/main/java/com/example/checkout/service/PaymentService.java
-src/main/java/com/example/checkout/service/ShippingService.java
-src/test/java/com/example/checkout/CheckoutProcessTest.java  <- ilustrasi alur dlm test
-```
